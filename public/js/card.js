@@ -23,7 +23,25 @@
   const DISPLAY = "Anton, Impact, sans-serif";
   const BODY = '"Fira Sans", system-ui, sans-serif';
 
+  const IMAGE_TYPE = "image/jpeg";
+
   const images = new Map();
+
+  /** Which kind of device this is. Each one has its own way into the photo library. */
+  function deviceKind() {
+    const agent = navigator.userAgent;
+    // iPads say they are a Mac, so check for a touch screen too.
+    if (/iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1)) return "apple";
+    return /Android/.test(agent) ? "android" : "computer";
+  }
+
+  function canShareImages() {
+    try {
+      return Boolean(navigator.canShare && navigator.canShare({ files: [new File([""], "card.jpg", { type: IMAGE_TYPE })] }));
+    } catch {
+      return false;
+    }
+  }
 
   function loadImage(url) {
     if (!images.has(url)) {
@@ -276,7 +294,9 @@
     let version = 0;
     let blob = null;
 
-    const fileName = () => `my-${stats.year}-in-film-${state.format}.png`;
+    const device = deviceKind();
+    const shareable = canShareImages();
+    const fileName = () => `my-${stats.year}-in-film-${state.format}.jpg`;
 
     async function draw() {
       const current = ++version;
@@ -285,37 +305,53 @@
       canvas.style.setProperty("--ratio", FORMATS[state.format].width / FORMATS[state.format].height);
       const drawn = await drawCard(canvas, stats, state, () => current === version);
       if (!drawn) return;
-      const result = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      const result = await new Promise((resolve) => canvas.toBlob(resolve, IMAGE_TYPE, 0.95));
       if (current !== version) return;
       blob = result;
       setReady(Boolean(blob));
       if (!blob) message.textContent = "This browser could not make the image. Take a screenshot instead.";
     }
 
-    const save = h("button", { type: "button", class: "button button-solid", onclick: () => {
+    function download() {
       const url = URL.createObjectURL(blob);
       const link = h("a", { href: url, download: fileName() });
       document.body.append(link);
       link.click();
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
-      message.textContent = "Saved to your downloads.";
-    } }, "Save image");
+      message.textContent = device === "android" ? "Saved. Open your gallery to see it. It may be in the Downloads album." : "Saved to your downloads.";
+    }
 
-    const canShare = (() => {
+    /** For browsers inside other apps, where only a long press can save a picture. */
+    function holdToSave() {
+      const url = URL.createObjectURL(blob);
+      const picture = h("img", { class: "hold-picture", alt: `Share card for ${stats.year}` });
+      picture.src = url;
+      const dialog = EC.openDialog("dialog-hold", "Save your card", h("div", null, h("h2", null, "Save your card"), h("p", { class: "dialog-note" }, "Press and hold the picture, then choose Save to Photos."), picture));
+      dialog.addEventListener("close", () => URL.revokeObjectURL(url));
+    }
+
+    async function openShareMenu() {
       try {
-        return Boolean(navigator.canShare && navigator.canShare({ files: [new File([""], "card.png", { type: "image/png" })] }));
-      } catch {
-        return false;
-      }
-    })();
-    const share = canShare && h("button", { type: "button", class: "button button-solid", onclick: async () => {
-      try {
-        await navigator.share({ files: [new File([blob], fileName(), { type: "image/png" })] });
+        await navigator.share({ files: [new File([blob], fileName(), { type: IMAGE_TYPE })] });
       } catch (error) {
-        if (error.name !== "AbortError") message.textContent = "Sharing did not work. Save the image instead.";
+        // AbortError: the person closed the menu. InvalidStateError: the menu is already open.
+        if (error.name === "AbortError" || error.name === "InvalidStateError") return;
+        if (device === "apple") holdToSave();
+        else message.textContent = "Sharing did not work. Save the image instead.";
       }
-    } }, "Share");
+    }
+
+    // A website may not write to the iPhone photo library. The share menu can, with Save Image.
+    const saveWays = {
+      apple: ["Save to Photos", shareable ? openShareMenu : holdToSave],
+      android: ["Save to gallery", download],
+      computer: ["Save image", download],
+    };
+    const [saveLabel, saveCard] = saveWays[device];
+    const save = h("button", { type: "button", class: "button button-solid", onclick: saveCard }, saveLabel);
+    const share = shareable && device !== "apple" && h("button", { type: "button", class: "button button-solid", onclick: openShareMenu }, "Share");
+    if (device === "apple" && shareable) message.textContent = "Tap Save Image in the menu that opens. You can share from there too.";
 
     function setReady(ready) {
       save.disabled = !ready;
@@ -345,7 +381,7 @@
         h("h2", { class: "headline", tabindex: "-1" }, "Share your year"),
         choice("Card colour", THEMES, "theme", (option) => ({ class: "swatch", "aria-label": option.label, title: option.label, style: { "--swatch": option.bg } })),
         choice("Card size", FORMATS, "format", () => ({ class: "size" })),
-        h("div", { class: "studio-buttons" }, share, save, h("button", { type: "button", class: "button button-line", onclick: () => chooseFilms(stats, state, (picks) => {
+        h("div", { class: "studio-buttons" }, save, share, h("button", { type: "button", class: "button button-line", onclick: () => chooseFilms(stats, state, (picks) => {
           state.picks = picks;
           draw();
         }) }, "Change films")),

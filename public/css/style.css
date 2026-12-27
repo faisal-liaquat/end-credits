@@ -528,13 +528,13 @@ footer { display: grid; gap: 8px; padding-top: 24px; border-top: 2px solid #2a2a
 @container picture (max-width: 859px) and (orientation: portrait) {
   .slide-share { align-items: center; padding: 14px 16px; }
   .slide-share .studio { gap: 14px; }
-  .slide-share .card-canvas { height: clamp(210px, calc(100cqh - 300px), 620px); }
+  .slide-share .card-canvas { height: clamp(190px, calc(100cqh - 350px), 620px); }
   .slide-share .studio-tools { gap: 10px; justify-items: center; }
   .slide-share .headline, .slide-share .choice-format { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .slide-share .studio-buttons, .slide-share .share-actions, .slide-share .choice { justify-content: center; }
   .slide-share .button { min-height: 46px; padding: 8px 16px; }
   .slide-share .card-message:empty { display: none; }
-  .slide-share .card-message { min-height: 0; }
+  .slide-share .card-message { min-height: 0; font-size: 0.9375rem; line-height: 1.35; text-align: center; }
 }
 @container picture (min-width: 860px) or (orientation: landscape) {
   .slide-share { justify-content: safe center; }
@@ -670,6 +670,7 @@ footer { display: grid; gap: 8px; padding-top: 24px; border-top: 2px solid #2a2a
 .pick { position: relative; }
 .pick[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 6px var(--red); }
 .pick:disabled { opacity: 0.4; }
+.hold-picture { display: block; width: auto; max-width: 100%; max-height: 62vh; margin: 0 auto; -webkit-touch-callout: default; }
 .dialog-foot { position: sticky; bottom: -28px; padding: 14px 0; margin-top: 12px; background: var(--light); }
 
 /* ---------- Less motion ---------- */

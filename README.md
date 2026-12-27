@@ -66,5 +66,6 @@ You can drop the `public` folder on https://app.netlify.com/drop. This puts up t
 - The music in `public/audio` was written and made for this site. It uses no samples or existing songs.
 - Browsers only allow sound after a tap. The music starts when someone presses play, and phones on silent stay silent.
 - TMDB is free for projects that do not make money. It asks sites to show its notice, which is in the footer, and its logo. Get an approved logo at https://www.themoviedb.org/about/logos-attribution and add it to the footer in `public/index.html`.
+- Websites cannot write to the iPhone photo library by themselves. On an iPhone the save button opens the share menu, where Save Image puts the card in Photos. On Android the card downloads and shows up in the gallery.
 - For link previews, change `/og.png` in `public/index.html` to the full address of your site once you know it.
 - The fonts are Anton and Fira Sans, under the SIL Open Font License. The licenses are in `public/fonts`.
