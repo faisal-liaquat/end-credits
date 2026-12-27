@@ -96,6 +96,8 @@
     right: "M9 4l8 8-8 8",
     pause: "M8 5v14M16 5v14",
     play: "M7 4l13 8-13 8z",
+    soundOn: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6a8.5 8.5 0 0 1 0 12",
+    soundOff: "M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5",
   };
 
   const icon = (name) =>

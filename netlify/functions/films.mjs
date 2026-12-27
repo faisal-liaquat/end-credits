@@ -1,6 +1,6 @@
 /*
  * POST /api/films
- * Body: { films: [{ title, year, id? }] }, up to 10 films.
+ * Body: { films: [{ title, year }] }, up to 10 films.
  * Reply: { films: [details | null] } in the same order, or { code } when the
  * key is missing or wrong. The site then carries on without film details.
  *
@@ -89,13 +89,9 @@ export function shapeDetails(data, isShow) {
   };
 }
 
-async function findFilm({ title, year, id }, key) {
+async function findFilm({ title, year }, key) {
   const details = (kind, filmId) => tmdb(`/${kind}/${filmId}`, { append_to_response: "credits", language: "en-US" }, key);
 
-  if (id) {
-    const data = await details("movie", id);
-    if (data) return shapeDetails(data, false);
-  }
   const search = async (kind, params) => {
     const data = await tmdb(`/search/${kind}`, { query: title, language: "en-US", ...params }, key);
     return pickMatch((data && data.results) || [], title, year);
@@ -119,8 +115,7 @@ function readFilms(body) {
   const films = body.films.map((film) => {
     const title = typeof film?.title === "string" ? film.title.trim().slice(0, 200) : "";
     const year = Number.isInteger(film?.year) && film.year > 1870 && film.year < 2200 ? film.year : null;
-    const id = Number.isInteger(film?.id) && film.id > 0 ? film.id : null;
-    return { title, year, id };
+    return { title, year };
   });
   return films.every((film) => film.title) ? films : null;
 }
@@ -140,7 +135,7 @@ export default async function handler(request) {
     while (next < films.length) {
       const index = next++;
       const film = films[index];
-      const cacheKey = `${film.id || ""}|${film.title.toLowerCase()}|${film.year || ""}`;
+      const cacheKey = `${film.title.toLowerCase()}|${film.year || ""}`;
       if (cache.has(cacheKey)) {
         results[index] = cache.get(cacheKey);
         continue;

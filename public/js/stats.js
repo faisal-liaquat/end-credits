@@ -57,7 +57,6 @@
           title: entry.title,
           year: entry.year,
           link: entry.link,
-          tmdb: entry.tmdb,
           rating: null,
           liked: false,
           count: 0,

@@ -66,7 +66,7 @@
           h(
             "div",
             { class: "total-panel" },
-            h("h2", { class: "headline", tabindex: "-1" }, stats.source === "feed" ? "Your recent diary holds " : "You watched ", big(stats.total), stats.total === 1 ? " film" : " films"),
+            h("h2", { class: "headline", tabindex: "-1" }, "You watched ", big(stats.total), stats.total === 1 ? " film" : " films"),
             notes.length > 0 && lead(notes.join(" "))
           ),
         ];
@@ -110,7 +110,7 @@
   function bookendsChapter(stats) {
     const first = stats.filmOf(stats.first);
     const last = stats.filmOf(stats.last);
-    if (first === last || stats.source === "feed") return null;
+    if (first === last) return null;
     const side = (entry, film, label) =>
       h("figure", { class: "bookend" }, EC.posterButton(film, stats, { size: "w342", eager: true }), h("figcaption", null, h("span", null, label), h("b", null, film.title), h("span", null, EC.formatDate(entry.date))));
     return {
@@ -498,7 +498,7 @@
       { class: "story", role: "region", "aria-label": `Your ${stats.year} in film` },
       h("div", { class: "letterbox letterbox-top" }, progress, h("div", { class: "letterbox-row" }, h("span", { class: "story-year" }, `End Credits ${stats.year}`), h("button", { type: "button", class: "text-button", onclick: actions.onReport }, "Skip to all stats"))),
       h("div", { class: "screen" }, picture, wipe, h("div", { class: "grain", "aria-hidden": "true" })),
-      h("div", { class: "letterbox letterbox-bottom" }, counter, h("div", { class: "controls" }, previousButton, pauseButton, nextButton)),
+      h("div", { class: "letterbox letterbox-bottom" }, counter, h("div", { class: "controls" }, EC.musicButton("control"), previousButton, pauseButton, nextButton)),
       status
     );
 

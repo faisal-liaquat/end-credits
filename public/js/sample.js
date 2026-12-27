@@ -213,7 +213,6 @@ The Room|2003|99|Drama, Romance|Tommy Wiseau|Tommy Wiseau, Greg Sestero|United S
         tags: random() > 0.6 ? ["cinema"] : random() > 0.5 ? ["at home"] : [],
         review: rewatch ? "" : REVIEWS[film.title] || "",
         link: "",
-        tmdb: null,
       };
     });
 

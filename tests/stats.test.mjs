@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EC } from "./load.mjs";
 
-const entry = (title, year, date, extra = {}) => ({ key: EC.filmKey(title, year), title, year, date, rating: null, rewatch: false, liked: false, tags: [], review: "", link: "", tmdb: null, ...extra });
+const entry = (title, year, date, extra = {}) => ({ key: EC.filmKey(title, year), title, year, date, rating: null, rewatch: false, liked: false, tags: [], review: "", link: "", ...extra });
 const library = (entries, extra = {}) => ({ source: "export", name: "", entries, marked: [], watchlist: [], details: null, ...extra });
 const meta = (extra = {}) => ({ id: 1, poster: null, runtime: 100, genres: ["Drama"], directors: [{ name: "A", photo: null }], cast: [], countries: ["Japan"], language: "ja", score: 8, votes: 500, ...extra });
 

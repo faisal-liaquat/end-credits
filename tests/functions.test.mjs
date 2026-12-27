@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, test } from "node:test";
-import feed from "../netlify/functions/feed.mjs";
 import films, { pickMatch, shapeDetails } from "../netlify/functions/films.mjs";
 
 const realFetch = globalThis.fetch;
@@ -22,7 +21,6 @@ const fake = (answer) => {
   };
 };
 const post = (body) => films(new Request("https://site.test/api/films", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) }));
-const get = (user) => feed(new Request(`https://site.test/api/feed?user=${encodeURIComponent(user)}`));
 
 test("films: finds a film and keeps the order", async () => {
   fake((url) => {
@@ -71,23 +69,4 @@ test("films: picks the right match", () => {
 
 test("films: missing fields get safe values", () => {
   assert.deepEqual(shapeDetails({ id: 1 }, false), { id: 1, poster: null, runtime: null, genres: [], directors: [], cast: [], countries: [], language: null, score: 0, votes: 0 });
-});
-
-test("feed: passes on the feed and explains problems", async () => {
-  fake(() => new Response("<?xml version='1.0'?><rss></rss>"));
-  const good = await get("Some_User1");
-  assert.equal(good.status, 200);
-  assert.match((await good.json()).xml, /<rss>/);
-  assert.equal(requests[0].url.href, "https://letterboxd.com/some_user1/rss/");
-
-  assert.equal((await (await get("../../etc")).json()).code, "not_found");
-  assert.equal(requests.length, 1, "bad names never reach Letterboxd");
-  fake(() => new Response("", { status: 404 }));
-  assert.equal((await (await get("nobody")).json()).code, "not_found");
-  fake(() => new Response("", { status: 403 }));
-  assert.equal((await (await get("someone")).json()).code, "blocked");
-  fake(() => {
-    throw new Error("offline");
-  });
-  assert.equal((await get("someone")).status, 502);
 });

@@ -22,6 +22,9 @@
   /* ---------- Moving between pages ---------- */
 
   function show(view, { push = true, replace = false, focus = null } = {}) {
+    // Music runs from the countdown to the last page. Going back to the start ends it.
+    if (view === "landing" || view === "setup") EC.music.stop();
+    else EC.music.start();
     if (view !== "story" && story) {
       story.destroy();
       story = null;
@@ -77,7 +80,6 @@
   function setBusy(value) {
     busy = value;
     document.body.classList.toggle("is-busy", value);
-    find("feed-button").disabled = value;
     find("sample-button").disabled = value;
     find("file-input").disabled = value;
   }
@@ -215,7 +217,6 @@
           },
         },
         title,
-        library.source === "feed" && h("p", { class: "notice" }, "This is a quick look at your most recent diary entries. For the full year, go back and use your export file."),
         h("div", { class: "years", role: "group", "aria-label": "Year" }, buttons),
         extra,
         h("label", { class: "name-label", for: "name-input" }, "Name on your wrapped"),
@@ -311,20 +312,6 @@
       const picked = [...event.target.files].map((file) => ({ path: file.webkitRelativePath || file.name, file }));
       event.target.value = "";
       attempt(() => useFiles(picked));
-    });
-    find("feed-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const username = find("username").value.trim().replace(/^.*letterboxd\.com\//i, "").replace(/^@/, "").replace(/\/.*$/, "");
-      if (!/^[a-z0-9_]{2,15}$/i.test(username)) {
-        showError("Type your Letterboxd username. It has 2 to 15 letters, numbers or underscores.");
-        return;
-      }
-      attempt(async () => {
-        const xml = await EC.fetchFeed(username);
-        session.library = EC.libraryFromFeed(xml, username);
-        session.year = null;
-        openSetup();
-      });
     });
     find("sample-button").addEventListener("click", () => {
       attempt(async () => {

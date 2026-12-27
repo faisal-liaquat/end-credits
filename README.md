@@ -5,6 +5,7 @@ A Letterboxd wrapped website. People bring their Letterboxd export and get:
 - a full screen story with up to 19 chapters
 - a full stats page with every number, chart and film
 - a share card they can save or send
+- background music with an on and off button
 
 It is plain HTML, CSS and JavaScript. There is no build step and nothing to install.
 
@@ -31,7 +32,7 @@ npx netlify-cli deploy --prod
 
 ### With drag and drop
 
-You can drop the `public` folder on https://app.netlify.com/drop. This puts up the site without the two functions, so there are no posters, genres, directors or runtimes, and the username option does not work. Use GitHub or the command line for the full site.
+You can drop the `public` folder on https://app.netlify.com/drop. This puts up the site without the film lookup function, so there are no posters, genres, directors or runtimes. Use GitHub or the command line for the full site.
 
 ## Try it on your computer
 
@@ -45,25 +46,25 @@ You can drop the `public` folder on https://app.netlify.com/drop. This puts up t
 | `public/index.html` | The page |
 | `public/css/style.css` | All styles |
 | `public/js/zip.js` | Opens the export zip |
-| `public/js/data.js` | Reads the CSV files and the public feed |
+| `public/js/data.js` | Reads the CSV files |
 | `public/js/stats.js` | All the numbers |
 | `public/js/films.js` | Asks our function for film details |
 | `public/js/ui.js` | Posters, charts and pop ups |
 | `public/js/story.js` | The story |
 | `public/js/report.js` | The full stats page |
+| `public/js/music.js` | The background music |
 | `public/js/card.js` | The share card |
 | `public/js/sample.js` | The sample year |
 | `public/js/app.js` | Moves between the pages |
 | `public/_headers` | Security headers |
 | `netlify/functions/films.mjs` | Looks up films on TMDB and keeps the key private |
-| `netlify/functions/feed.mjs` | Reads the public feed for the username option |
 | `tests` | Tests. Run them with `npm test` |
 
 ## Good to know
 
 - Exports are opened in the browser and never uploaded. Only film titles and years are sent to `/api/films`.
-- The username option uses the public Letterboxd feed, which only holds recent entries. The export has everything.
-- Letterboxd can block feed requests from servers. When that happens the site asks for the export instead.
+- The music in `public/audio` was written and made for this site. It uses no samples or existing songs.
+- Browsers only allow sound after a tap. The music starts when someone presses play, and phones on silent stay silent.
 - TMDB is free for projects that do not make money. It asks sites to show its notice, which is in the footer, and its logo. Get an approved logo at https://www.themoviedb.org/about/logos-attribution and add it to the footer in `public/index.html`.
 - For link previews, change `/og.png` in `public/index.html` to the full address of your site once you know it.
 - The fonts are Anton and Fira Sans, under the SIL Open Font License. The licenses are in `public/fonts`.

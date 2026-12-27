@@ -1,6 +1,6 @@
 /*
- * Turns a Letterboxd export (zip, folder or loose CSV files) or a public feed
- * into one simple "library" object that the rest of the site uses.
+ * Turns a Letterboxd export (zip, folder or loose CSV files) into
+ * one simple "library" object that the rest of the site uses.
  */
 (function (root) {
   "use strict";
@@ -188,7 +188,6 @@
         tags: (row.Tags || "").split(",").map((tag) => tag.trim()).filter(Boolean),
         review: takeReview(key, date),
         link: safeLink(row["Letterboxd URI"]),
-        tmdb: null,
       });
     }
 
@@ -211,7 +210,6 @@
         tags: [],
         review: takeReview(key, date),
         link: safeLink(row["Letterboxd URI"]),
-        tmdb: null,
       });
     }
 
@@ -234,50 +232,6 @@
     return library;
   }
 
-  /** Build a library from the public RSS feed. It only holds recent entries. */
-  function libraryFromFeed(xml, username) {
-    const doc = new DOMParser().parseFromString(xml, "application/xml");
-    if (doc.querySelector("parsererror")) throw new UserError("Letterboxd sent something we could not read. Try again later, or use your export file.");
-    const read = (item, name) => {
-      const node = item.getElementsByTagName(name)[0];
-      return node ? node.textContent.trim() : "";
-    };
-    const entries = [];
-    for (const item of doc.getElementsByTagName("item")) {
-      const title = read(item, "letterboxd:filmTitle");
-      const date = cleanDate(read(item, "letterboxd:watchedDate"));
-      if (!title || !date) continue;
-      const year = cleanYear(read(item, "letterboxd:filmYear"));
-      const tmdb = Number.parseInt(read(item, "tmdb:movieId"), 10);
-      const isReview = read(item, "guid").includes("-review-");
-      const body = plainText(read(item, "description")).replace(/^\s*This review may contain spoilers\.\s*/i, "");
-      entries.push({
-        key: filmKey(title, year),
-        title,
-        year,
-        date,
-        rating: cleanRating(read(item, "letterboxd:memberRating")),
-        rewatch: /^yes$/i.test(read(item, "letterboxd:rewatch")),
-        liked: /^yes$/i.test(read(item, "letterboxd:memberLike")),
-        tags: [],
-        review: isReview ? body : "",
-        link: safeLink(read(item, "link")),
-        tmdb: tmdb > 0 ? tmdb : null,
-      });
-    }
-    if (!entries.length) {
-      throw new UserError(`We found ${username}, but there are no public diary entries to show. Use the export file instead.`);
-    }
-    return {
-      source: "feed",
-      name: read(doc, "dc:creator") || username,
-      entries,
-      marked: [],
-      watchlist: [],
-      details: null,
-    };
-  }
-
   /** Years with data, newest first. */
   function listYears(library) {
     const years = new Map();
@@ -291,5 +245,5 @@
     return [...years.values()].sort((a, b) => b.year - a.year);
   }
 
-  Object.assign(EC, { parseCsv, filmKey, cleanDate, plainText, fileRole, readPickedFiles, buildLibrary, libraryFromFeed, listYears });
+  Object.assign(EC, { parseCsv, filmKey, cleanDate, plainText, fileRole, readPickedFiles, buildLibrary, listYears });
 })(globalThis);

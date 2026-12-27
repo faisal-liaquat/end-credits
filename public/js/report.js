@@ -135,9 +135,9 @@
             { class: "report-actions" },
             h("button", { type: "button", class: "button button-solid", onclick: actions.onStory }, "Watch the story"),
             h("button", { type: "button", class: "button button-line", onclick: () => container.querySelector("#card").scrollIntoView({ behavior: EC.reducedMotion() ? "auto" : "smooth" }) }, "Share card"),
-            h("button", { type: "button", class: "button button-line", onclick: actions.onChange }, stats.source === "export" ? "Change year" : "Use my own data")
+            h("button", { type: "button", class: "button button-line", onclick: actions.onChange }, stats.source === "export" ? "Change year" : "Use my own data"),
+            EC.musicButton("square")
           ),
-          stats.source === "feed" && h("p", { class: "notice" }, "This only covers your most recent diary entries. For the full year, use your export file."),
           !hasDetails && h("p", { class: "notice" }, "Posters, genres, directors and runtimes could not be loaded, so those parts are hidden."),
           hasDetails && stats.detailCount < stats.unique && h("p", { class: "notice" }, `Details were found for ${stats.detailCount} of ${stats.unique} films. The rest still count in your totals.`),
           numbers(stats)
