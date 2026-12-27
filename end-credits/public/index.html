@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>End Credits: your Letterboxd year, wrapped</title>
+    <meta name="description" content="Turn your Letterboxd diary into an interactive wrapped. See your films, hours, directors, genres, ratings and more. Free, no account needed." />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="End Credits: your Letterboxd year, wrapped" />
+    <meta property="og:description" content="Turn your Letterboxd diary into an interactive wrapped." />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-view="landing">
+    <noscript><p class="noscript">This site needs JavaScript to read your file. Turn it on and reload the page.</p></noscript>
+
+    <main id="landing">
+      <section class="hero">
+        <div class="hero-lens" aria-hidden="true"></div>
+        <div class="hero-beam" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1><span>End</span> <span>Credits</span></h1>
+          <p class="hero-line">Your Letterboxd year, wrapped</p>
+          <div class="hero-actions">
+            <label class="button button-solid button-big file-button">
+              <input type="file" id="file-input" class="sr-only" multiple accept=".zip,.csv,application/zip,application/x-zip-compressed,application/octet-stream,text/csv" />
+              Choose your export
+            </label>
+            <button type="button" class="button button-line button-big" id="sample-button">See a sample</button>
+          </div>
+          <p class="hero-hint">You can also drop the zip file anywhere on this page</p>
+        </div>
+        <svg class="hero-audience" viewBox="0 0 1600 320" aria-hidden="true" focusable="false">
+          <path class="audience-back" d="M-120.0 330V178.5C-120.0 148.1 -68.9 150.3 -68.9 132.9V123.1C-88.7 109.3 -86.0 65.6 -54.8 65.6S-20.9 109.3 -40.7 123.1V132.9C-40.7 150.3 10.3 148.1 10.3 178.5V330ZM0.4 330V180.8C0.4 150.5 51.4 152.6 51.4 135.3V125.5C31.6 111.7 34.3 68.0 65.5 68.0S99.4 111.7 79.6 125.5V135.3C79.6 152.6 130.6 150.5 130.6 180.8V330ZM99.8 330V177.1C99.8 147.8 148.9 149.9 148.9 133.2V123.8C129.9 110.5 132.5 68.4 162.5 68.4S195.2 110.5 176.1 123.8V133.2C176.1 149.9 225.2 147.8 225.2 177.1V330ZM222.0 330V168.0C222.0 137.0 274.1 139.2 274.1 121.4V111.5C253.9 97.4 256.6 52.7 288.5 52.7S323.2 97.4 302.9 111.5V121.4C302.9 139.2 355.1 137.0 355.1 168.0V330ZM338.7 330V166.2C338.7 137.8 386.2 139.8 386.2 123.6V114.5C367.8 101.6 370.3 60.8 399.4 60.8S431.1 101.6 412.6 114.5V123.6C412.6 139.8 460.2 137.8 460.2 166.2V330ZM457.0 330V156.4C457.0 129.0 503.0 131.0 503.0 115.3V106.5C485.1 94.1 487.6 54.6 515.7 54.6S546.3 94.1 528.4 106.5V115.3C528.4 131.0 574.4 129.0 574.4 156.4V330ZM557.7 330V180.6C557.7 149.5 610.0 151.7 610.0 133.9V123.9C589.7 109.8 592.5 65.0 624.4 65.0S659.1 109.8 638.8 123.9V133.9C638.8 151.7 691.1 149.5 691.1 180.6V330ZM670.8 330V166.9C670.8 136.3 722.2 138.5 722.2 121.0V111.1C702.2 97.2 705.0 53.2 736.4 53.2S770.6 97.2 750.6 111.1V121.0C750.6 138.5 802.0 136.3 802.0 166.9V330ZM799.7 330V154.1C799.7 126.2 846.4 128.2 846.4 112.3V103.3C828.3 90.7 830.8 50.6 859.4 50.6S890.5 90.7 872.3 103.3V112.3C872.3 128.2 919.1 126.2 919.1 154.1V330ZM918.0 330V159.4C918.0 131.2 965.4 133.2 965.4 117.1V108.0C947.0 95.2 949.5 54.6 978.4 54.6S1009.9 95.2 991.5 108.0V117.1C991.5 133.2 1038.9 131.2 1038.9 159.4V330ZM1028.5 330V170.9C1028.5 140.0 1080.5 142.2 1080.5 124.5V114.6C1060.3 100.5 1063.1 56.0 1094.8 56.0S1129.4 100.5 1109.2 114.6V124.5C1109.2 142.2 1161.1 140.0 1161.1 170.9V330ZM1145.4 330V173.2C1145.4 143.6 1195.0 145.7 1195.0 128.8V119.3C1175.7 105.9 1178.4 63.4 1208.7 63.4S1241.7 105.9 1222.4 119.3V128.8C1222.4 145.7 1272.1 143.6 1272.1 173.2V330ZM1241.8 330V179.5C1241.8 148.3 1294.2 150.6 1294.2 132.7V122.7C1273.9 108.5 1276.7 63.6 1308.7 63.6S1343.5 108.5 1323.2 122.7V132.7C1323.2 150.6 1375.6 148.3 1375.6 179.5V330ZM1370.9 330V171.4C1370.9 140.4 1423.0 142.6 1423.0 124.9V114.9C1402.8 100.8 1405.5 56.2 1437.4 56.2S1472.0 100.8 1451.8 114.9V124.9C1451.8 142.6 1503.9 140.4 1503.9 171.4V330ZM1480.2 330V157.4C1480.2 129.4 1527.2 131.4 1527.2 115.4V106.4C1509.0 93.6 1511.5 53.3 1540.2 53.3S1571.5 93.6 1553.2 106.4V115.4C1553.2 131.4 1600.3 129.4 1600.3 157.4V330ZM1587.7 330V168.1C1587.7 139.5 1635.7 141.6 1635.7 125.2V116.1C1617.0 103.1 1619.6 61.9 1648.9 61.9S1680.8 103.1 1662.2 116.1V125.2C1662.2 141.6 1710.2 139.5 1710.2 168.1V330Z" />
+          <path class="audience-front" d="M-198.1 330V290.7C-198.1 246.2 -123.4 249.4 -123.4 224.0V209.7C-152.4 189.5 -148.4 125.5 -102.7 125.5S-53.1 189.5 -82.1 209.7V224.0C-82.1 249.4 -7.4 246.2 -7.4 290.7V330ZM-13.6 330V297.9C-13.6 252.5 62.5 255.8 62.5 229.8V215.3C33.0 194.7 37.0 129.5 83.6 129.5S134.2 194.7 104.6 215.3V229.8C104.6 255.8 180.7 252.5 180.7 297.9V330ZM168.8 330V296.5C168.8 253.2 241.4 256.3 241.4 231.6V217.6C213.2 198.0 217.1 135.7 261.5 135.7S309.8 198.0 281.6 217.6V231.6C281.6 256.3 354.3 253.2 354.3 296.5V330ZM332.9 330V288.6C332.9 242.3 410.6 245.6 410.6 219.2V204.3C380.4 183.3 384.6 116.7 432.1 116.7S483.7 183.3 453.6 204.3V219.2C453.6 245.6 531.3 242.3 531.3 288.6V330ZM531.7 330V285.5C531.7 240.0 608.1 243.3 608.1 217.3V202.7C578.4 182.0 582.5 116.6 629.2 116.6S680.0 182.0 650.3 202.7V217.3C650.3 243.3 726.7 240.0 726.7 285.5V330ZM716.8 330V290.4C716.8 247.8 788.3 250.8 788.3 226.5V212.8C760.5 193.5 764.3 132.2 808.0 132.2S855.6 193.5 827.8 212.8V226.5C827.8 250.8 899.3 247.8 899.3 290.4V330ZM1054.8 330V272.1C1054.8 231.4 1123.0 234.3 1123.0 211.1V198.0C1096.5 179.6 1100.1 121.1 1141.9 121.1S1187.2 179.6 1160.7 198.0V211.1C1160.7 234.3 1229.0 231.4 1229.0 272.1V330ZM1257.0 330V291.5C1257.0 249.9 1326.7 252.9 1326.7 229.2V215.8C1299.7 196.9 1303.4 137.1 1346.0 137.1S1392.4 196.9 1365.3 215.8V229.2C1365.3 252.9 1435.1 249.9 1435.1 291.5V330ZM1424.3 330V296.8C1424.3 250.7 1501.7 254.0 1501.7 227.7V212.9C1471.7 192.0 1475.8 125.7 1523.1 125.7S1574.5 192.0 1544.5 212.9V227.7C1544.5 254.0 1621.9 250.7 1621.9 296.8V330ZM1591.5 330V299.4C1591.5 255.9 1664.6 259.0 1664.6 234.1V220.1C1636.2 200.4 1640.1 137.7 1684.8 137.7S1733.4 200.4 1705.1 220.1V234.1C1705.1 259.0 1778.2 255.9 1778.2 299.4V330Z" />
+        </svg>
+      </section>
+
+      <div class="floor">
+        <p class="error" id="error" role="alert" hidden></p>
+
+        <section class="how">
+          <h2>How to get your export</h2>
+          <ol>
+            <li>
+              <b>Open your data settings</b>
+              <span>Sign in on the Letterboxd website. On a phone, use your browser and not the app.</span>
+              <a class="text-link" href="https://letterboxd.com/settings/data/" target="_blank" rel="noopener noreferrer">Open Letterboxd settings</a>
+            </li>
+            <li>
+              <b>Tap Export your data</b>
+              <span>Letterboxd gives you one zip file. It works with a free account.</span>
+            </li>
+            <li>
+              <b>Bring the zip here</b>
+              <span>Choose it from your downloads. You do not need to open or unzip it.</span>
+            </li>
+          </ol>
+        </section>
+
+        <section class="quick">
+          <h2>Only want a quick look?</h2>
+          <p>Type your username to see your most recent diary entries. For the full year, use the export.</p>
+          <form id="feed-form">
+            <label class="sr-only" for="username">Letterboxd username</label>
+            <input class="field" id="username" type="text" placeholder="Letterboxd username" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="80" required />
+            <button type="submit" class="button button-solid" id="feed-button">Take a look</button>
+          </form>
+        </section>
+
+        <section class="private">
+          <h2>Your file stays with you</h2>
+          <p>Your export is opened in your own browser and is never uploaded. Only film titles and years are sent, to find posters, directors and runtimes.</p>
+        </section>
+
+        <footer>
+          <p>End Credits is an independent fan project. It is not connected to Letterboxd.</p>
+          <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Film details and images come from <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>.</p>
+        </footer>
+      </div>
+      <div class="drop-cover" aria-hidden="true"><p>Drop it here</p></div>
+    </main>
+
+    <main id="setup" hidden></main>
+    <main id="loading" class="theme-silver" hidden></main>
+    <main id="story" hidden></main>
+    <main id="report" hidden></main>
+
+    <script src="js/zip.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/stats.js" defer></script>
+    <script src="js/films.js" defer></script>
+    <script src="js/sample.js" defer></script>
+    <script src="js/ui.js" defer></script>
+    <script src="js/card.js" defer></script>
+    <script src="js/story.js" defer></script>
+    <script src="js/report.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "end-credits",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns a Letterboxd export into an interactive year in film.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
