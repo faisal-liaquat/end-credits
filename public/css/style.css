@@ -522,16 +522,20 @@ footer { display: grid; gap: 8px; padding-top: 24px; border-top: 2px solid #2a2a
 .size[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .studio-buttons, .share-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .card-message { min-height: 1.5em; }
+.donate-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.donate-row .button { gap: 10px; text-decoration: none; }
+.report-inner > .donate-row { margin-top: 40px; }
 @media (min-width: 820px) { .studio { grid-template-columns: auto 1fr; justify-items: start; gap: 64px; } }
 .slide-share { gap: 2cqh; }
 .slide-share .card-canvas { height: 74cqh; box-shadow: 0 0 0 6px #000; }
 @container picture (max-width: 859px) and (orientation: portrait) {
   .slide-share { align-items: center; padding: 14px 16px; }
   .slide-share .studio { gap: 14px; }
-  .slide-share .card-canvas { height: clamp(190px, calc(100cqh - 350px), 620px); }
+  .slide-share .card-canvas { height: clamp(150px, calc(100cqh - 410px), 620px); }
   .slide-share .studio-tools { gap: 10px; justify-items: center; }
   .slide-share .headline, .slide-share .choice-format { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .slide-share .studio-buttons, .slide-share .share-actions, .slide-share .choice { justify-content: center; }
+  .slide-share .donate-row { gap: 6px 14px; line-height: 1.25; }
+  .slide-share .studio-buttons, .slide-share .share-actions, .slide-share .donate-row, .slide-share .choice { justify-content: center; }
   .slide-share .button { min-height: 46px; padding: 8px 16px; }
   .slide-share .card-message:empty { display: none; }
   .slide-share .card-message { min-height: 0; font-size: 0.9375rem; line-height: 1.35; text-align: center; }
@@ -541,6 +545,7 @@ footer { display: grid; gap: 8px; padding-top: 24px; border-top: 2px solid #2a2a
   .slide-share .studio { grid-template-columns: 1fr auto; }
   .slide-share .studio-preview { order: 2; }
   .slide-share .share-actions { position: absolute; left: clamp(20px, 6cqw, 110px); bottom: 5cqh; }
+  .slide-share .donate-row { position: absolute; left: clamp(20px, 6cqw, 110px); bottom: calc(5cqh + 68px); }
 }
 
 /* Short screens, such as small phones and phones held sideways */
@@ -581,7 +586,10 @@ footer { display: grid; gap: 8px; padding-top: 24px; border-top: 2px solid #2a2a
   .slide-share .studio-tools { gap: 10px; }
   .slide-share .card-canvas { height: 66cqh; }
   .slide-share .button { min-height: 44px; padding-block: 6px; }
-  .slide-share .share-actions { position: static; }
+  .slide-share { flex-flow: row wrap; align-content: safe center; justify-content: flex-start; }
+  .slide-share .studio { width: 100%; }
+  .slide-share .share-actions, .slide-share .donate-row { position: static; }
+  .slide-share .donate-row p { display: none; }
 }
 @media (max-height: 480px) and (orientation: landscape) {
   .letterbox-top { padding-top: max(8px, env(safe-area-inset-top)); }

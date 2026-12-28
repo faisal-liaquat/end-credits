@@ -190,7 +190,7 @@
           `${EC.plural(stats.reviews.length, "review")} and ${EC.plural(stats.reviewWords, "word")}.`,
           h("div", { class: "reviews" }, stats.reviews.slice(0, 6).map(({ film, entry, words }) => h("article", null, EC.posterButton(film, stats), h("div", null, h("h3", null, film.title), h("p", { class: "review-meta" }, `${EC.formatDate(entry.date)}, ${EC.plural(words, "word")}`), h("p", { class: "review-text" }, entry.review)))))
         ),
-      h("section", { class: "report-section theme-navy", id: "card" }, h("div", { class: "report-inner" }, EC.cardStudio(stats))),
+      h("section", { class: "report-section theme-navy", id: "card" }, h("div", { class: "report-inner" }, EC.cardStudio(stats), EC.donateRow())),
       section("black", "All your films", null, filmLog(stats)),
     ];
     container.replaceChildren(...nodes.filter(Boolean));

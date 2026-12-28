@@ -432,6 +432,7 @@
           h("button", { type: "button", class: "button button-ink", onclick: actions.onReport }, "See all your stats"),
           h("button", { type: "button", class: "button button-line", onclick: () => story.go(0) }, "Watch again")
         ),
+        EC.donateRow(),
       ],
     };
   }
